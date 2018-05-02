@@ -72,6 +72,9 @@ INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007
 INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x6742064c46Ccc179C877Ea8782b5d5Fe5b033378 path=m/44'/60'/0'/0/2 balance=0              nonce=0
 ....
 
+===== Arbitrary derivation paths
+There's a `personal.deriveAccount(url, path, keep)` method which can derive arbitrary derivation paths on a hardware device identified by the URL and can optionally `keep` it as a member of the accounts array.
+
 == Notes taken from
 
 - link:https://github.com/ethereum/go-ethereum/pull/14885[accounts, console, internal: support trezor hardware wallet]
