@@ -1,4 +1,3 @@
 == Welcome to the trezor-core wiki!
 
-- link:/trezor/trezor-core/wiki/Running-the-Trezor-core-Emulator[First steps: Document Hardware Wallets support]
-
+- link:/fjrojasgarcia/go-ethereum/wiki/Hardware-Wallets-support[First steps: Document Hardware Wallets support]
