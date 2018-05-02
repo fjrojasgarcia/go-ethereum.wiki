@@ -60,6 +60,9 @@ INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007
 }]
 ....
 
+===== Trezor passwords implementation
+At the time of writing this wiki entry, passwords for the Trezor hardware walle are still not implemented.
+
 ==== Accounts path derivation
 
 Accounts are auto-derived from the base path.
