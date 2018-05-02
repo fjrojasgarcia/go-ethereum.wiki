@@ -53,7 +53,7 @@ WARN [08-10|11:55:19] New wallet appeared, failed to open url=trezor://0003:0007
 
 ==== Opening the Trezor from Geth
 
-The Geth console can be used to unlock the Trezor by invoking `personal.openWallet(url)`, which will request the user to enter the shuffled PIN code and send that over to the Trezor for verification:
+The Geth console can be used to unlock the Trezor by invoking `personal.openWallet(url)`, which will request the user to enter the *shuffled PIN code* and send that over to the Trezor for verification:
 
 ....
 > personal.openWallet("trezor://0003:0007:00")
