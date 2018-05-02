@@ -1,3 +1,30 @@
 == Preliminary notes
 
 - link:https://github.com/ethereum/go-ethereum/pull/14885[accounts, console, internal: support trezor hardware wallet]
+
+=== Trezor
+Trezor is a bit more complicated as it requires a PIN-unlock sent from the communicating machine instead of directly input by the user. As such, when a user plugs in a Trezor, Geth will print the following warning:
+
+....
+WARN [08-10|11:55:19] New wallet appeared, failed to open url=trezor://0003:0007:00 err="trezor: pin needed"
+....
+
+==== Opening the Trezor from Geth
+
+The Geth console can be used to unlock the Trezor by invoking `personal.openWallet(url)`, which will request the user to enter the shuffled PIN code and send that over to the Trezor for verification:
+
+....
+> personal.openWallet("trezor://0003:0007:00")
+
+Look at the device for number positions
+
+7 | 8 | 9
+--+---+--
+4 | 5 | 6
+--+---+--
+1 | 2 | 3
+
+Please enter current PIN: <enter pin>
+
+INFO [08-10|11:58:06] New wallet appeared   url=trezor://0003:0007:00 status="Trezor v1.5.0 'Quack' online"
+....
