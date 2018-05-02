@@ -1,1 +1,3 @@
-Hardware Wallets support
+== Preliminary notes
+
+- link:https://github.com/ethereum/go-ethereum/pull/14885[accounts, console, internal: support trezor hardware wallet]
