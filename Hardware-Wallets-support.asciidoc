@@ -30,6 +30,6 @@ INFO [08-10|11:58:06] New wallet appeared   url=trezor://0003:0007:00 status="Tr
 ....
 
 ==== Opening the Trezor from RPC
-The Trezor can also be unlocked via remote RPC methods (to support external UI wallets) by calling personal_openWallet with the parameters [url, pin].
+The Trezor can also be unlocked via remote RPC methods (to support external UI wallets) by calling personal_openWallet with the parameters `[url, pin]`.
 
-If pin == "", the Trezor is attempted to be opened without a PIN, which will either succeed (if it was already opened before), or it will display a PIN pad on the device and return a trezor: pin needed error. The UI doing the opening should react to this error by displaying a PIN entry UI element, and after reading the code from the user, call personal_openWallet again, with pin set to the user's input corresponding to a keyboard numpad layout (7-8-9 / 4-5-6 / 1-2-3).
+If `pin == ""`, the Trezor is attempted to be opened without a PIN, which will either succeed (if it was already opened before), or it will display a PIN pad on the device and return a trezor: pin needed error. The UI doing the opening should react to this error by displaying a PIN entry UI element, and after reading the code from the user, call `personal_openWallet` again, with pin set to the user's input corresponding to a keyboard numpad layout (7-8-9 / 4-5-6 / 1-2-3).
