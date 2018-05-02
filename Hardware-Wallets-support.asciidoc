@@ -2,6 +2,48 @@
 
 geth has support for the hardware wallets *Trezor* and *Ledger*
 
+
+==== Listing connected hardware wallets
+The available wallets can be listed via `personal_listWallets`, which will also auto-derive Ethereum accounts which have non-zero balances or nonces:
+
+....
+> personal.listWallets
+
+INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x7Bf042272737121236dcBC078A218646C94730f4 path=m/44'/60'/0'/0/0 balance=88999999999876 nonce=4
+INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x89B613B665E9EA122EB1D54f3B54195160cAB8fb path=m/44'/60'/0'/0/1 balance=124            nonce=0
+INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x6742064c46Ccc179C877Ea8782b5d5Fe5b033378 path=m/44'/60'/0'/0/2 balance=0              nonce=0
+
+[{
+    accounts: [{
+        address: "0x7bf042272737121236dcbc078a218646c94730f4",
+        url: "trezor://0003:0007:00/m/44'/60'/0'/0/0"
+    }, {
+        address: "0x89b613b665e9ea122eb1d54f3b54195160cab8fb",
+        url: "trezor://0003:0007:00/m/44'/60'/0'/0/1"
+    }, {
+        address: "0x6742064c46ccc179c877ea8782b5d5fe5b033378",
+        url: "trezor://0003:0007:00/m/44'/60'/0'/0/2"
+    }],
+    status: "Trezor v1.5.0 'Quack' online",
+    url: "trezor://0003:0007:00"
+}]
+....
+
+==== Accounts path derivation
+
+Accounts are auto-derived from the base path.
+DefaultBaseDerivationPath is the base path from which custom derivation endpoints are incremented. As such, the first account will be at `m/44'/60'/0'/0`, the second at `m/44'/60'/0'/1`, etc.
+
+You can also see the logic in the geth log;
+....
+INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x7Bf042272737121236dcBC078A218646C94730f4 path=m/44'/60'/0'/0/0 balance=88999999999876 nonce=4
+INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x89B613B665E9EA122EB1D54f3B54195160cAB8fb path=m/44'/60'/0'/0/1 balance=124            nonce=0
+INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x6742064c46Ccc179C877Ea8782b5d5Fe5b033378 path=m/44'/60'/0'/0/2 balance=0              nonce=0
+....
+
+===== Arbitrary derivation paths
+There's a `personal.deriveAccount(url, path, keep)` method which can derive arbitrary derivation paths on a hardware device identified by the URL and can optionally `keep` it as a member of the accounts array.
+
 === Trezor
 Trezor is a bit more complicated as it requires a PIN-unlock sent from the communicating machine instead of directly input by the user. As such, when a user plugs in a Trezor, Geth will print the following warning:
 
@@ -34,49 +76,9 @@ The Trezor can also be unlocked via remote RPC methods (to support external UI w
 
 If `pin == ""`, the Trezor is attempted to be opened without a PIN, which will either succeed (if it was already opened before), or it will display a PIN pad on the device and return a trezor: pin needed error. The UI doing the opening should react to this error by displaying a PIN entry UI element, and after reading the code from the user, call `personal_openWallet` again, with pin set to the user's input corresponding to a keyboard numpad layout (7-8-9 / 4-5-6 / 1-2-3).
 
-==== Listing the Trezor wallets
-The available Trezor (and other) wallets can be listed via personal_listWallets, which will also auto-derive Ethereum accounts which have non-zero balances or nonces:
-
-....
-> personal.listWallets
-
-INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x7Bf042272737121236dcBC078A218646C94730f4 path=m/44'/60'/0'/0/0 balance=88999999999876 nonce=4
-INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x89B613B665E9EA122EB1D54f3B54195160cAB8fb path=m/44'/60'/0'/0/1 balance=124            nonce=0
-INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x6742064c46Ccc179C877Ea8782b5d5Fe5b033378 path=m/44'/60'/0'/0/2 balance=0              nonce=0
-
-[{
-    accounts: [{
-        address: "0x7bf042272737121236dcbc078a218646c94730f4",
-        url: "trezor://0003:0007:00/m/44'/60'/0'/0/0"
-    }, {
-        address: "0x89b613b665e9ea122eb1d54f3b54195160cab8fb",
-        url: "trezor://0003:0007:00/m/44'/60'/0'/0/1"
-    }, {
-        address: "0x6742064c46ccc179c877ea8782b5d5fe5b033378",
-        url: "trezor://0003:0007:00/m/44'/60'/0'/0/2"
-    }],
-    status: "Trezor v1.5.0 'Quack' online",
-    url: "trezor://0003:0007:00"
-}]
-....
-
 ===== Trezor passwords implementation
 At the time of writing this wiki entry, passwords for the Trezor hardware walle are still not implemented.
 
-==== Accounts path derivation
-
-Accounts are auto-derived from the base path.
-DefaultBaseDerivationPath is the base path from which custom derivation endpoints are incremented. As such, the first account will be at `m/44'/60'/0'/0`, the second at `m/44'/60'/0'/1`, etc.
-
-You can also see the logic in the geth log;
-....
-INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x7Bf042272737121236dcBC078A218646C94730f4 path=m/44'/60'/0'/0/0 balance=88999999999876 nonce=4
-INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x89B613B665E9EA122EB1D54f3B54195160cAB8fb path=m/44'/60'/0'/0/1 balance=124            nonce=0
-INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007:00 address=0x6742064c46Ccc179C877Ea8782b5d5Fe5b033378 path=m/44'/60'/0'/0/2 balance=0              nonce=0
-....
-
-===== Arbitrary derivation paths
-There's a `personal.deriveAccount(url, path, keep)` method which can derive arbitrary derivation paths on a hardware device identified by the URL and can optionally `keep` it as a member of the accounts array.
 
 == Notes taken from
 
