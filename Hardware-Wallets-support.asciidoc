@@ -63,8 +63,7 @@ INFO [08-10|12:07:35] USB wallet discovered new account   url=trezor://0003:0007
 ==== Accounts path derivation
 
 Accounts are auto-derived from the base path.
-DefaultBaseDerivationPath is the base path from which custom derivation endpoints are incremented. As such, the first account will be at m/44'/60'/0'/0, the second at m/44'/60'/0'/1, etc.
-....
+DefaultBaseDerivationPath is the base path from which custom derivation endpoints are incremented. As such, the first account will be at `m/44'/60'/0'/0`, the second at `m/44'/60'/0'/1`, etc.
 
 == Notes taken from
 
